@@ -1,0 +1,29 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js build output
+/.next/
+/out/
+
+# production / misc
+/build
+coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# env files (keep .env.example if you add one)
+.env
+.env*.local
+
+# logs & OS files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+*.pem
+
+# editor
+.vscode/
+.idea/
