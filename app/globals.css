@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/*
+  Design tokens (Tailwind v4 theme).
+  System font stack only: zero web-font downloads keeps first paint fast
+  and avoids layout shift. Arabic renders with the OS Arabic font
+  (Segoe UI / SF Arabic / Noto Sans Arabic depending on platform).
+*/
+@theme {
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial,
+    "Noto Sans Arabic", sans-serif;
+
+  --color-brand-50: #eefaf4;
+  --color-brand-100: #d7f2e3;
+  --color-brand-500: #0e9f6e;
+  --color-brand-600: #07875c;
+  --color-brand-700: #066e4c;
+  --color-brand-900: #063f2e;
+
+  --color-ink-900: #10201a;
+  --color-ink-700: #33473f;
+  --color-ink-500: #5b6f66;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Offset anchored sections so the sticky header never covers headings. */
+  scroll-padding-top: 5.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink-900);
+  background: #fbfdfc;
+  text-rendering: optimizeLegibility;
+}
+
+/* Visible keyboard focus everywhere, without styling mouse clicks. */
+:focus-visible {
+  outline: 3px solid var(--color-brand-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* FAQ uses native <details>; hide the default marker, we draw our own. */
+details.faq > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details.faq > summary::-webkit-details-marker {
+  display: none;
+}
+details.faq[open ] .faq-chevron {
+  transform: rotate(180deg);
+}
+.faq-chevron {
+  transition: transform 0.2s ease;
+}
